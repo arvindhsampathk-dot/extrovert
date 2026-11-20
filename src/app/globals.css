@@ -894,3 +894,105 @@ button.slot { cursor: pointer; }
 .tick.on { background: var(--ink); border-color: var(--ink); }
 [data-tone="on"] .slot { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.25); color: inherit; }
 [data-tone="on"] .slot.lead { border-color: #f2f4ee; }
+
+/* ---------- lines, not boxes ----------
+   Nothing sits in a box. Fields are underlined, choices are text with a line under them,
+   and the space only shows itself (a soft tint) when something is active. */
+:root { --tint: rgba(20, 34, 26, 0.07); }
+[data-tone="on"] { --tint: rgba(255, 255, 255, 0.12); }
+[data-tone="off"] { --tint: rgba(47, 56, 50, 0.08); }
+
+input[type="text"],
+input[type="time"] {
+  height: 48px;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 1.5px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+input[type="text"]:focus,
+input[type="time"]:focus {
+  outline: none;
+  background: var(--tint);
+  border-bottom-color: var(--ink);
+}
+
+.note { border: 0; border-left: 3px solid var(--ink); border-radius: 0; background: transparent; padding: 2px 0 2px 12px; }
+.error { border-radius: 0; background: transparent; padding: 0 0 0 12px; border-left: 3px solid #b3321a; color: #b3321a; }
+
+.chip, .daychip {
+  border: 0;
+  border-bottom: 1.5px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.chip { min-height: 42px; padding: 0 14px; font-weight: 500; }
+.daychip { width: 56px; height: 70px; }
+.chip.on, .daychip.on { background: var(--tint); border-bottom: 2.5px solid var(--ink); color: var(--ink); font-weight: 700; }
+.chips { gap: 4px; }
+
+.seg { padding: 0; gap: 0; background: transparent; border-bottom: 1.5px solid var(--line-strong); border-radius: 0; }
+.seg button { border-radius: 0; min-height: 46px; margin-bottom: -1.5px; border-bottom: 2.5px solid transparent; font-weight: 500; }
+.seg button.on { background: var(--tint); color: var(--ink); border-bottom-color: var(--ink); font-weight: 700; }
+
+.stepper button { border: 0; background: transparent; width: 48px; height: 48px; font-size: 30px; border-radius: 50%; }
+.stepper button:active { background: var(--tint); color: var(--ink); }
+
+.ans { border: 0; border-bottom: 2px solid var(--line-strong); border-radius: 0; background: transparent; }
+.ans.yes { border-bottom-color: var(--green); }
+.ans.no { border-bottom-color: var(--line-strong); }
+.ans.yes.picked, .ans.no.picked, .ans.maybe.picked { background: var(--tint); color: var(--ink); border-bottom-width: 3px; }
+.ans.maybe { border-bottom-color: var(--amber); }
+[data-tone="on"] .ans.yes, [data-tone="on"] .ans.yes.picked { border-bottom-color: var(--ink); background: transparent; color: var(--ink); }
+[data-tone="on"] .ans.yes.picked { background: var(--tint); }
+
+.ghost { border: 0; border-bottom: 1.5px solid currentColor; border-radius: 0; padding: 0 2px; min-height: 40px; }
+.ghost.wide { border-radius: 0; min-height: 44px; }
+.maplink { border: 0; border-bottom: 1.5px solid currentColor; border-radius: 0; padding: 0 1px; min-height: 28px; }
+
+.slots { gap: 0; margin: 8px 0 18px; }
+.slot { border: 0; border-bottom: 1.5px solid var(--line); border-radius: 0; background: transparent; padding: 12px 6px; transition: background-color 0.15s ease; }
+.slot.ticked { background: var(--tint); }
+.slot.lead { border-bottom: 2.5px solid var(--ink); }
+.slot.lead .slot-count { color: var(--green); }
+[data-tone="on"] .slot, [data-tone="on"] .slot.lead { background: transparent; border-color: var(--line); }
+[data-tone="on"] .slot.lead { border-bottom-color: var(--ink); }
+[data-tone="on"] .slot.lead .slot-count { color: var(--ink); }
+.tick { width: 22px; height: 22px; border: 1.5px solid var(--line-strong); border-radius: 50%; font-size: 13px; color: var(--paper); }
+.tick.on { background: var(--ink); border-color: var(--ink); }
+
+.sendbox, .sendbox.quiet { margin-top: 30px; padding: 18px 0 0; border-top: 2px solid var(--ink); border-radius: 0; background: transparent; color: var(--ink); }
+.sendbox h2 { font-size: 18px; }
+.sendbox .hint { color: var(--muted); opacity: 1; }
+.primary.wa { background: var(--ink); color: var(--paper); border-radius: 12px; min-height: 44px; }
+.sendbox .editform .primary { background: var(--ink); color: var(--paper); }
+.row { gap: 6px 14px; align-items: center; }
+
+/* time: the dial is the main thing */
+.bigtime { margin: 0 0 4px; font-family: var(--head); font-weight: 800; font-size: 2.4rem; letter-spacing: -0.04em; line-height: 1; }
+.wheel { grid-template-columns: 1fr auto 1fr 1fr; max-width: none; height: 220px; margin-top: 0; border: 0; border-radius: 0; background: transparent; }
+.wheel-band { left: 0; right: 0; border-radius: 0; background: var(--tint); }
+.wheel-colon { align-self: start; margin-top: 88px; line-height: 44px; font-family: var(--head); font-weight: 800; font-size: 24px; position: relative; }
+.wheel-item { font-size: 22px; }
+.wheel-item.on { font-size: 30px; }
+.suggest { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; margin-top: 6px; font-size: 14px; color: var(--muted); }
+.suggest span { margin-right: 6px; }
+.suggest button { min-height: 32px; padding: 0 8px; border: 0; border-bottom: 1.5px solid var(--line); background: transparent; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; }
+.suggest button.on { background: var(--tint); border-bottom-color: var(--ink); color: var(--ink); font-weight: 700; }
+
+/* two answer buttons (vote plans): give the longer label room */
+.buttons:has(.ans:nth-child(2):last-child) { grid-template-columns: 1.5fr 1fr; }
+
+/* press and hold to answer */
+.hold { display: inline-flex; align-items: center; justify-content: center; gap: 8px; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.hold .ring { flex: 0 0 auto; transform: rotate(-90deg); }
+.hold .ring-track { fill: none; stroke: currentColor; stroke-width: 2; opacity: 0.25; }
+.hold .ring-fill { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; transition-property: stroke-dashoffset; transition-timing-function: linear; }
+.hold.holding { background-color: var(--tint); }
+.primary.hold.holding { background-color: var(--ink); opacity: 0.85; }
+.hold.done .ring-track { opacity: 1; }
+.ans.hold { min-height: 52px; }

@@ -14,6 +14,7 @@ import {
   timeLeft,
 } from "@/lib/client";
 import { derive } from "@/lib/plan";
+import HoldButton from "../../HoldButton";
 import type { Answer, PlanPayload } from "@/lib/types";
 
 const ANSWERS: { value: Answer; label: string }[] = [
@@ -378,18 +379,18 @@ export default function PlanView({ slug }: { slug: string }) {
 
             <div className="buttons" role="group" aria-label="Pick one">
               {(poll ? ANSWERS.filter((a) => a.value !== "maybe").map((a) => ({ ...a, label: a.value === "yes" ? "I'm in for these" : "Can't make any" })) : ANSWERS).map((a) => (
-                <button
+                <HoldButton
                   key={a.value}
                   className={`ans ${a.value} ${mine?.answer === a.value ? "picked" : ""}`}
-                  aria-pressed={mine?.answer === a.value}
+                  ariaPressed={mine?.answer === a.value}
                   disabled={busy !== null}
-                  onClick={() => answer(a.value)}
+                  onHold={() => answer(a.value)}
                 >
                   {busy === a.value ? "Saving…" : a.label}
-                </button>
+                </HoldButton>
               ))}
             </div>
-            <p className="hint">{poll ? "Tick every time you can make, then tap I'm in. You can change it until the votes close." : "Only a yes counts toward the minimum. You can change your answer until it starts."}</p>
+            <p className="hint">{poll ? "Tick every day you can make, then press and hold I'm in. You can change it until the votes close." : "Press and hold to answer. Only a yes counts toward the minimum, and you can change it until it starts."}</p>
             {error ? <p className="error" role="alert">{error}</p> : null}
           </section>
         ) : null}
@@ -411,16 +412,37 @@ export default function PlanView({ slug }: { slug: string }) {
               ) : null}
               {mine.answer === "maybe" ? (
                 <>
-                  <button className="primary small" disabled={busy !== null} onClick={() => answer("yes")}>
+                  <HoldButton className="primary small" disabled={busy !== null} onHold={() => answer("yes")}>
                     {busy === "yes" ? "Saving…" : "I'm in"}
-                  </button>
-                  <button className="ghost wide" disabled={busy !== null} onClick={() => answer("no")}>Can't make it</button>
+                  </HoldButton>
+                  <HoldButton className="ghost wide" disabled={busy !== null} onHold={() => answer("no")}>Can't make it</HoldButton>
+                  <p className="hint">Press and hold to answer.</p>
                 </>
               ) : null}
               {mine.answer === "no" ? (
-                <a className="primary small" href="/">Make your own plan</a>
+                <>
+                  {poll ? (
+                    <button
+                      className="primary small"
+                      onClick={() => {
+                        setTicks(mySlots);
+                        setChanging(true);
+                      }}
+                    >
+                      Actually, I can make it
+                    </button>
+                  ) : (
+                    <>
+                      <HoldButton className="primary small" disabled={busy !== null} onHold={() => answer("yes")}>
+                        {busy === "yes" ? "Saving…" : "Actually, I'm in"}
+                      </HoldButton>
+                      <p className="hint">Press and hold to answer.</p>
+                    </>
+                  )}
+                  <a className="ghost wide" href="/">Make your own plan</a>
+                </>
               ) : null}
-              {mine.answer !== "maybe" ? (
+              {mine.answer === "yes" ? (
                 <button className="textbtn" onClick={() => { setTicks(mySlots); setChanging(true); }}>Change my answer</button>
               ) : null}
             </div>
